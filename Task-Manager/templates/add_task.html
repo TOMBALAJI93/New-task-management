@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Add Task | Task Manager{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>Add task</h1>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="title">Task title</label>
+        <input id="title" name="title" type="text" maxlength="150" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5" maxlength="2000"></textarea>
+
+        <div class="form-grid">
+            <div>
+                <label for="due_date">Due date</label>
+                <input id="due_date" name="due_date" type="date" required>
+            </div>
+            <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                    {% for priority in priorities %}
+                    <option value="{{ priority }}">{{ priority }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    {% for status in statuses %}
+                    <option value="{{ status }}">{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn" type="submit">Create task</button>
+            <a class="btn ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

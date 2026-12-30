@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login | Task Manager{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to manage your tasks.</p>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button class="btn" type="submit">Log in</button>
+    </form>
+    <p class="auth-footer">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}
